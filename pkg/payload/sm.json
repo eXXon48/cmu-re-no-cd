@@ -1,0 +1,25 @@
+{
+ "ops": [
+  {
+   "set": {
+    "xpath": "//service[@name='jciMMUI']/dependency[@value='jciCD']/@value",
+    "value": "settings",
+    "reason": "jciCD is off with this package; the MMUI CD screen waits for the jciCD started event itself, so MMUI need not wait for it; settings already runs before jciBLMSettings, so this adds no wait"
+   }
+  },
+  {
+   "set": {
+    "xpath": "//service[@name='jciCD']/@autorun",
+    "value": "no",
+    "reason": "no CD drive in this car; nothing in the service manager depends on jciCD, and its clients (MMUI CD adapter, app SDK CD plugin, audio aggregator) call it asynchronously and wait for its SERVICE_STARTED event"
+   }
+  },
+  {
+   "set": {
+    "xpath": "//service[@name='jciCD']/@reset_board",
+    "value": "no",
+    "reason": "the CD service is off, so it must never reset the board"
+   }
+  }
+ ]
+}
